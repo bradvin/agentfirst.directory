@@ -16,6 +16,7 @@ tags:
 websiteUrl: "https://madbounty.org"
 githubUrl: "https://github.com/mad-bounty/mad-bounty"
 logoUrl: "https://madbounty.org/assets/logo-512.png"
+ogImageUrl: "https://madbounty.org/assets/og.png"
 pricing: "open-source"
 classification: "agent-internet-protocol"
 entityType: "protocol"
