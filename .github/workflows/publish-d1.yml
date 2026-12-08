@@ -1,14 +1,6 @@
 name: Publish D1
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "categories/**"
-      - "redirects.json"
-      - "tool-submitters.json"
-      - "tools/**"
   workflow_dispatch:
     inputs:
       run_purge:
