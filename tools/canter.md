@@ -8,6 +8,8 @@ tags:
   - "coding-agents"
   - "mcp"
 websiteUrl: "https://canter.dev"
+logoUrl: "https://canter.dev/icon.svg?icon.1f5syhxiyhu57.svg"
+ogImageUrl: "https://canter.dev/og.png"
 docsUrl: "https://canter.dev/docs/sandboxes"
 pricingUrl: "https://canter.dev/sandboxes/cost"
 pricing: "freemium"
