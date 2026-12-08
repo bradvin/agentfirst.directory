@@ -199,6 +199,17 @@ test('immutable Git delta rejects additions, edits, unrelated changes and wrong 
 
 test('API scope, exact tree and history coverage remain mandatory for removal', async t => {
   for (const mutate of [
+    f => { f.files.splice(0); f.pr.changed_files = 0; },
+    f => { f.files.splice(0, 2, { filename: 'README.md', status: 'modified' }); f.pr.changed_files = 1; },
+    f => {
+      f.files.splice(0, 2, { filename: 'README.md', status: 'modified' }); f.pr.changed_files = 1;
+      f.responses[`${f.root}/pulls/999/reviews?per_page=100&page=1`] = [f.review({}, { ...f.packet, head: 'f'.repeat(40), pr: 998, policy: 'v0.2' })];
+    },
+    f => {
+      f.files.splice(0, 2, ...Array.from({ length: 100 }, (_, i) => ({ filename: `docs/synthetic-${i}.md`, status: 'modified' })));
+      f.responses[`${f.root}/pulls/999/files?per_page=100&page=2`] = [{ filename: 'README.md', status: 'modified' }];
+      f.pr.changed_files = 101;
+    },
     f => { f.files[0].status = 'added'; },
     f => { f.files[0].status = 'modified'; },
     f => { f.files[0].previous_filename = 'tools/old.md'; },

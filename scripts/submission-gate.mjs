@@ -29,14 +29,14 @@ export function evaluateApproval({ repository, pr, files, reviews, removal }) {
   const listingImpact = repository === contentRepository && files.some(f => [f.filename, f.previous_filename].some(path => path && path !== 'scripts/submission-gate.mjs' && /^(tools\/|categories\/|scripts\/|migrations\/|redirects\.json$|tool-submitters\.json$)/.test(path)));
   const latest = latestTrustedReview(reviews);
   if (!latest || latest.user.login === pr.user?.login || latest.state !== 'APPROVED' || latest.commit_id !== pr.head.sha) return deny('Missing current-head independent trusted APPROVED review');
-  if (!listingImpact) return { approved: true, reason: 'Non-listing change; trusted code review verified, semantic attestation not applicable' };
   const packet = approvalPacket(latest);
-  if (!packet) return deny('Missing or malformed policy attestation');
-  if (packet.decision === 'approve-removal') {
+  if (packet?.decision === 'approve-removal') {
     if (repository !== contentRepository || !removal || packet.repository !== repository || packet.pr !== pr.number || packet.head !== pr.head.sha || packet.policy !== 'v0.3' || packet.slug !== removal.slug || packet.record !== removal.record) return deny('Missing, stale or invalid publication-only removal attestation');
     if (files.length !== 2 || !files.some(f => f.filename === `tools/${removal.slug}.md` && f.status === 'removed' && !f.previous_filename) || !files.some(f => f.filename === 'tool-submitters.json' && f.status === 'modified' && !f.previous_filename)) return deny('Removal must delete exactly one listing and its submitter entry');
     return { approved: true, reason: 'Exact-head trusted removal approval, recorded reason and exact deletion verified' };
   }
+  if (!listingImpact) return { approved: true, reason: 'Non-listing change; trusted code review verified, semantic attestation not applicable' };
+  if (!packet) return deny('Missing or malformed policy attestation');
   if (packet.repository !== repository || packet.pr !== pr.number || packet.head !== pr.head.sha || packet.policy !== 'v0.3' || packet.fit !== 'pass-fit' || packet.evidence !== 'verified' || packet.accuracy !== 'verified' || packet.technical !== 'passed' || packet.decision !== 'approve-publication' || typeof packet.record !== 'string' || !packet.record.startsWith(`https://github.com/${repository}/pull/${pr.number}#`)) return deny('Held, failed, stale or incomplete policy attestation');
   return { approved: true, reason: 'Exact-head independent trusted v0.3 full policy/publication attestation verified' };
 }
