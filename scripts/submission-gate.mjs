@@ -9,19 +9,34 @@ const contentRepository = 'bradvin/agentfirst.directory';
 const repositories = [contentRepository, 'bradvin/agentfirst.directory-site'];
 const deny = (reason) => ({ approved: false, reason });
 
+function latestTrustedReview(reviews) {
+  if (!Array.isArray(reviews) || reviews.some(r => !r || !Number.isSafeInteger(r.id) || r.id < 1 || typeof r.user?.login !== 'string' || typeof r.user?.type !== 'string' || !['PENDING', 'APPROVED', 'CHANGES_REQUESTED', 'COMMENTED', 'DISMISSED'].includes(r.state))) return undefined;
+  return reviews.filter(r => trusted.includes(r.user?.login) && r.user?.type === 'User' && r.state !== 'PENDING').sort((a, b) => b.id - a.id)[0];
+}
+
+function approvalPacket(review) {
+  try {
+    if (!review?.body?.startsWith(`${marker}\n`)) return undefined;
+    const packet = JSON.parse(review.body.slice(marker.length).trim());
+    return packet && typeof packet === 'object' && !Array.isArray(packet) ? packet : undefined;
+  } catch { return undefined; }
+}
+
 // No classifier: this verifies an identifiable maintainer's explicit attestation.
-export function evaluateApproval({ repository, pr, files, reviews }) {
+export function evaluateApproval({ repository, pr, files, reviews, removal }) {
   if (!repositories.includes(repository) || pr.base?.repo?.full_name !== repository || pr.base.ref !== 'main' || !shaPattern.test(pr.head?.sha) || !Number.isSafeInteger(pr.number)) return deny('Invalid repository, base or head');
   if (!Array.isArray(files) || files.length !== pr.changed_files || files.some(f => typeof f.filename !== 'string')) return deny('Incomplete changed-file coverage');
   const listingImpact = repository === contentRepository && files.some(f => [f.filename, f.previous_filename].some(path => path && path !== 'scripts/submission-gate.mjs' && /^(tools\/|categories\/|scripts\/|migrations\/|redirects\.json$|tool-submitters\.json$)/.test(path)));
-  const latest = reviews.filter(r => trusted.includes(r.user?.login) && r.user?.type === 'User' && r.state !== 'PENDING').sort((a, b) => b.id - a.id)[0];
+  const latest = latestTrustedReview(reviews);
   if (!latest || latest.user.login === pr.user?.login || latest.state !== 'APPROVED' || latest.commit_id !== pr.head.sha) return deny('Missing current-head independent trusted APPROVED review');
+  const packet = approvalPacket(latest);
+  if (packet?.decision === 'approve-removal') {
+    if (repository !== contentRepository || !removal || packet.repository !== repository || packet.pr !== pr.number || packet.head !== pr.head.sha || packet.policy !== 'v0.3' || packet.slug !== removal.slug || packet.record !== removal.record) return deny('Missing, stale or invalid publication-only removal attestation');
+    if (files.length !== 2 || !files.some(f => f.filename === `tools/${removal.slug}.md` && f.status === 'removed' && !f.previous_filename) || !files.some(f => f.filename === 'tool-submitters.json' && f.status === 'modified' && !f.previous_filename)) return deny('Removal must delete exactly one listing and its submitter entry');
+    return { approved: true, reason: 'Exact-head trusted removal approval, recorded reason and exact deletion verified' };
+  }
   if (!listingImpact) return { approved: true, reason: 'Non-listing change; trusted code review verified, semantic attestation not applicable' };
-  let packet;
-  try {
-    if (!latest.body?.startsWith(`${marker}\n`)) return deny('Missing explicit policy attestation');
-    packet = JSON.parse(latest.body.slice(marker.length).trim());
-  } catch { return deny('Malformed policy attestation'); }
+  if (!packet) return deny('Missing or malformed policy attestation');
   if (packet.repository !== repository || packet.pr !== pr.number || packet.head !== pr.head.sha || packet.policy !== 'v0.3' || packet.fit !== 'pass-fit' || packet.evidence !== 'verified' || packet.accuracy !== 'verified' || packet.technical !== 'passed' || packet.decision !== 'approve-publication' || typeof packet.record !== 'string' || !packet.record.startsWith(`https://github.com/${repository}/pull/${pr.number}#`)) return deny('Held, failed, stale or incomplete policy attestation');
   return { approved: true, reason: 'Exact-head independent trusted v0.3 full policy/publication attestation verified' };
 }
@@ -50,12 +65,44 @@ async function pages(api, path) {
   throw new Error('Pagination limit exceeded');
 }
 
-export async function inspectPR(api, repository, number, snapshot) {
+export async function inspectPR(api, repository, number, snapshot, publication) {
   const root = `repos/${repository}/pulls/${number}`;
   const pr = snapshot ?? await api(root);
   const files = await pages(api, `${root}/files`);
   const reviews = await pages(api, `${root}/reviews`);
-  return { pr, result: evaluateApproval({ repository, pr, files, reviews }) };
+  let removal;
+  const packet = approvalPacket(latestTrustedReview(reviews));
+  if (publication && repository === contentRepository && packet?.decision === 'approve-removal') {
+    removal = await verifyRemoval(api, repository, packet, publication);
+  }
+  return { pr, result: evaluateApproval({ repository, pr, files, reviews, removal }) };
+}
+
+// Only the publication audit supplies this context. Read immutable, local Git
+// objects, never a contributor checkout, patch text, or mutable working files.
+async function verifyRemoval(api, repository, packet, { git, commit }) {
+  const slug = packet.slug;
+  if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error('Invalid removal slug');
+  const prefix = `https://github.com/${repository}/issues/`;
+  if (typeof packet.record !== 'string' || !packet.record.startsWith(prefix) || !/^[1-9][0-9]*$/.test(packet.record.slice(prefix.length))) throw new Error('Invalid removal reason record URL');
+  const issue = await api(`repos/${repository}/issues/${packet.record.slice(prefix.length)}`);
+  if (!issue || issue.pull_request || issue.html_url !== packet.record || typeof issue.title !== 'string' || !issue.title.trim() || typeof issue.body !== 'string' || !issue.body.trim()) throw new Error('Missing or malformed removal reason record');
+  const listing = `tools/${slug}.md`;
+  const changes = git(['diff', '--no-ext-diff', '--no-renames', '--name-status', '-z', `${commit}^`, commit]).split('\0');
+  // Git emits paths in byte order (tool-submitters.json before tools/).
+  const expected = ['M', 'tool-submitters.json', 'D', listing, ''];
+  if (JSON.stringify(changes) !== JSON.stringify(expected)) throw new Error('Removal contains additions, edits or unrelated changes');
+  for (const [ref, paths] of [[`${commit}^`, [listing, 'tool-submitters.json']], [commit, ['tool-submitters.json']]]) {
+    const entries = git(['ls-tree', ref, '--', ...paths]).trim().split('\n');
+    if (entries.length !== paths.length || entries.some(entry => !/^100644 blob [0-9a-f]{40}\t/.test(entry))) throw new Error('Removal requires existing regular listing and submitter files');
+  }
+  const before = JSON.parse(git(['show', `${commit}^:tool-submitters.json`]));
+  const after = JSON.parse(git(['show', `${commit}:tool-submitters.json`]));
+  const validMap = value => value && typeof value === 'object' && !Array.isArray(value) && Object.values(value).every(v => typeof v === 'string' && v.trim());
+  if (!validMap(before) || !validMap(after) || !Object.hasOwn(before, slug) || Object.hasOwn(after, slug)) throw new Error('Missing or malformed matching submitter removal');
+  const remaining = Object.keys(before).filter(key => key !== slug);
+  if (Object.keys(after).length !== remaining.length || remaining.some(key => !Object.hasOwn(after, key) || after[key] !== before[key])) throw new Error('Unrelated submitter additions, edits or removals');
+  return { slug, record: packet.record };
 }
 
 export async function checkPR({ api, repository, number }) {
@@ -87,7 +134,7 @@ export async function checkPublication({ api, repository, ref, sha, baseline, gi
     const associated = await pages(api, `repos/${repository}/commits/${commit}/pulls`);
     const matches = associated.filter(pr => pr.merged_at && pr.merge_commit_sha === commit && pr.base?.ref === 'main' && pr.base?.repo?.full_name === repository);
     if (matches.length !== 1) throw new Error('Direct or ambiguous main commit has no reviewed merge provenance');
-    const { pr, result } = await inspectPR(api, repository, matches[0].number);
+    const { pr, result } = await inspectPR(api, repository, matches[0].number, undefined, { git, commit });
     if (!pr.merged_at || pr.merge_commit_sha !== commit || !result.approved) throw new Error(`Publication refused: ${result.reason}`);
     const head = await api(`repos/${repository}/git/commits/${pr.head.sha}`);
     if (head.tree.sha !== git(['rev-parse', `${commit}^{tree}`]).trim()) throw new Error('Approved head tree differs from published squash tree; update branch before review');
