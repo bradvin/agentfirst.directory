@@ -272,8 +272,33 @@ export function parseCategoryFile(raw, sourcePath) {
   };
 }
 
+// Capture only the safe YAML parser. Never call gray-matter's language dispatcher:
+// its built-in JavaScript engine evaluates input before content validation.
+const parseYaml = matter.engines.yaml.parse;
+
+function parseYamlFrontmatter(raw, sourcePath) {
+  const input = raw.replace(/^\uFEFF/, "");
+  if (!input.startsWith("---")) {
+    return { data: {}, content: input };
+  }
+
+  const opening = input.match(/^---(?:yaml|yml)?[ \t]*\r?\n/);
+  if (!opening) {
+    throw new Error(`${sourcePath}: only YAML frontmatter is supported`);
+  }
+  const rest = input.slice(opening[0].length);
+  const closing = /^(?:---)[ \t]*(?:\r?\n|$)/m.exec(rest);
+  if (!closing) {
+    throw new Error(`${sourcePath}: YAML frontmatter requires a closing delimiter`);
+  }
+  return {
+    data: parseYaml(rest.slice(0, closing.index)) ?? {},
+    content: rest.slice(closing.index + closing[0].length),
+  };
+}
+
 export function parseToolFile(raw, sourcePath) {
-  const parsed = matter(raw);
+  const parsed = parseYamlFrontmatter(raw, sourcePath);
   const slugFromPath = path.basename(sourcePath, ".md");
   const data = { ...parsed.data };
   for (const fieldName of ["seoTitle", "seoDescription", "agentSummary"]) {
