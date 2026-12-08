@@ -67,4 +67,4 @@ Canter gives coding agents a hosted Linux environment for shell commands, files 
 - Inspect logs and files in the workspace they were granted.
 - Sleep an idle sandbox and wake it when more work is needed.
 
-[Review the sandbox cost and one-test entry](https://canter.dev/sandboxes/cost) before choosing a size.
+[Review one free Linux sandbox test](https://canter.dev/create-account?next=%2Fapp%3Fcompose%3D1%26draftTab%3D16ce0d82-5533-402c-b25d-b1f14389b36b%26prompt%3DReview%2Ba%2Bfirst%2Btest%2Bin%2Bone%2Beligible%2Bfree-1x1%2BLinux%2Bsandbox%252C%2B1%2BvCPU%2Band%2B1%2BGiB.%2BCheck%2Bworkspace%2BSandboxes%2Benablement%2Band%2Bthe%2Bfree%2Ballowance.%2BShow%2Ba%2Bstart%252C%2Bone%2Bprintf%2Bcommand%2Bwith%2Bvisible%2Boutput%252C%2Band%2Bsleep.%2BWait%2Bfor%2Bapproval%2Bbefore%2Bcreating%2Bor%2Brunning%2Banything.%2BUse%2Bno%2Bpaid%2Bresources%2Band%2Brequest%2Bno%2BGitHub%252C%2Brepository%252C%2Bor%2Bmodel%2Bcredentials.) to check eligibility and see the planned command. See the [sandbox cost page](https://canter.dev/sandboxes/cost) for paid sizes.
