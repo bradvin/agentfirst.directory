@@ -28,12 +28,12 @@ evidenceSources:
   - title: "Connect Graviola MCP to AI clients"
     url: "https://graviola.dev/docs/connect-your-ai"
     claim: "Graviola documents an MCP endpoint and setup instructions for Codex, ChatGPT, Claude, Cursor, Cline, GitHub Copilot, and other AI clients, including OAuth and workspace permission guidance."
-    accessedAt: "2026-12-07"
+    accessedAt: "2026-12-08"
     sourceType: "official-documentation"
   - title: "Graviola product and pricing"
     url: "https://graviola.dev/product"
-    claim: "The official product page lists a Free plan at US$0 per month, Pro at US$29 per workspace per month, and Enterprise under a custom annual contract."
-    accessedAt: "2026-12-07"
+    claim: "The official product page lists Free at US$0; Pro at US$40 per workspace/month billed monthly or US$348 per workspace/year (US$29/month equivalent) billed yearly; Enterprise is a custom annual contract."
+    accessedAt: "2026-12-08"
     sourceType: "official-pricing"
 classificationRationaleMd: "Graviola provides a hosted people-search and contact-data service through MCP and REST interfaces that an AI assistant can use in recruiting and B2B workflows; it is an agent-enabling data service, not an autonomous agent runtime."
 inclusionRationaleMd: "The product documentation describes an MCP endpoint for AI clients and concrete workflows for finding and reviewing professional profiles. This provides an agent-facing path to structured people discovery beyond generic web search."
@@ -51,6 +51,14 @@ Graviola is a hosted people-search and contact-data service from Heuv Technologi
 - Search for professional profiles using an AI client connected to the Graviola MCP endpoint.
 - Review candidate information and available contact details within the selected workspace's permissions.
 - Use authorized outreach workflows where enabled, while respecting workspace controls and plan limits.
+
+## Pricing
+
+- Free: US$0.
+- Pro: US$40 per workspace/month when billed monthly, or US$348 per workspace/year (US$29/month equivalent) when billed yearly.
+- Enterprise: custom annual contract.
+
+Check the product page for current plan limits and allowances.
 
 ## Setup and safeguards
 
