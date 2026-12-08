@@ -125,6 +125,14 @@ test('production wiring isolates credentials after approval and uses trusted bas
   const config = JSON.parse(await readFile(new URL('../.github/submission-gate.json', import.meta.url), 'utf8'));
   const filename = config.repository.endsWith('-site') ? 'deploy.yml' : 'publish-d1.yml';
   const production = await readFile(new URL(`../.github/workflows/${filename}`, import.meta.url), 'utf8');
+  if (filename === 'publish-d1.yml') {
+    const triggers = production.match(/^on:\s*\n([\s\S]*?)^concurrency:/m)?.[1] ?? '';
+    assert.deepEqual(
+      [...triggers.matchAll(/^  ([a-z_]+):/gm)].map(match => match[1]),
+      ['workflow_dispatch']
+    );
+    assert.match(production, /if: github\.ref == 'refs\/heads\/main'/);
+  }
   assert.match(production, /node scripts\/submission-gate.mjs publish/);
   assert.match(production, /environment: production/);
   assert.match(production, /needs: \[.*publication-approval.*\]/);

@@ -164,3 +164,25 @@ separation; it is not proof of live GitHub settings/environment enforcement. Loc
 Git and GitHub Actions behavior, full technical suites and an independent
 exact-candidate security review are required before calling the proposal ready.
 No real submission PRs are queried or reviewed by these tests.
+
+## One-time PR #145 baseline recovery and manual D1 publishing
+
+The proposed content baseline advances exactly one first-parent commit, from
+`6fe956f517dab5f922bcef10503f513d835a2bbb` to PR #145's two-parent merge
+`afb9ddf7b32b38195bd8e2577af7e7e031c50a7d`. Its tree
+`5826d9981e39554174892521023555bf29fa3cbe` matches PR #145's reviewed head
+`5378e65e870c23c3051ab762f67f47c0cb969a81`. PR #145 did not change listing,
+category, redirect, submitter, or migration data; it did change publishing
+and validation logic. The owner must review that complete delta before accepting
+the baseline correction, separately from approving this recovery PR.
+
+The correction does not advance the baseline to later work or change the
+verifier, reviewer identity, or production-credential boundaries. This recovery
+PR and all later commits still need to meet the publication gate; no submission
+review restarts or production publish are implied by merging it.
+
+Contributor PRs still run `validate`. The owner chooses when to squash-merge.
+After inspecting the batch to be published, an authorized maintainer starts
+**Actions → Publish D1 → Run workflow** on `main`. A push or merge alone
+does not start D1 publication. The production job and its environment checks
+remain separate from the PR build.
