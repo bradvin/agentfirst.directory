@@ -405,7 +405,11 @@ test("redirect-only changes purge old and new source/destination URLs", async ()
   }
 });
 
-test("redirect changes trigger the publish workflow", async () => {
+test("the manual publish still computes purge URLs after syncing redirects", async () => {
   const workflow = await readFile(path.resolve(".github/workflows/publish-d1.yml"), "utf8");
-  assert.match(workflow, /- "redirects\.json"/);
+  assert.match(workflow, /^  workflow_dispatch:/m);
+  assert.doesNotMatch(workflow, /^  push:/m);
+  const syncStep = workflow.indexOf("name: Sync D1 data");
+  assert.ok(syncStep >= 0);
+  assert.ok(workflow.indexOf("node ./scripts/compute-purge-urls.mjs") > syncStep);
 });
