@@ -44,7 +44,7 @@ verificationLevel: "documentation-reviewed"
 classificationRationaleMd: "PAYGSEO exposes SEO research and decision workflows as bounded tools that agents can discover, price, call, and interpret over MCP or REST, making the primary product surface agent-native rather than merely a human dashboard."
 bestForMd: "Solo operators, founders, creators, and small teams that want focused keyword, SERP, content, decay, opportunity, or AI-citation checks without a recurring SEO-suite subscription."
 limitationsMd: "Every paid run consumes credits, current prices are resolved live rather than fixed in this record, and API keys are subject to documented per-minute and per-hour limits. Results are decision support and can depend on available third-party search, ranking, Search Console, or AI-citation data."
-unknownsMd: "The homepage still uses early-access language while the API documentation describes live tools. The reviewed first-party pages do not publish independent accuracy benchmarks, and tool inventory, data coverage, and credit costs can change."
+unknownsMd: "The reviewed first-party pages do not publish independent accuracy benchmarks, and tool inventory, data coverage, and credit costs can change."
 ---
 
 PAYGSEO provides decision-based SEO workflows designed for AI agents and people. Its REST API and MCP server expose keyword validation, content planning, decay triage, competitor research, pre-publish review, and AI citation checks. Live discovery exposes each tool's current credit price; paid runs use a shared balance funded by one-time top-ups rather than a recurring subscription.
