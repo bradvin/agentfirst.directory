@@ -1,7 +1,7 @@
 ---
 slug: "arrow-js"
 name: "ArrowJS"
-description: "Agent-era UI framework with WASM sandboxes for safe generated interfaces"
+description: "Agent-oriented UI framework with WASM isolation for generated interface logic"
 category: "agent-ui-frontends"
 tags:
   - "ui-framework"
@@ -41,10 +41,15 @@ evidenceSources:
     claim: "The ArrowJS repository is published under the MIT License."
     accessedAt: "2026-09-03"
     sourceType: "official-license"
+  - title: "ArrowJS sandbox README — isolation and current limitations"
+    url: "https://github.com/standardagents/arrow-js/blob/main/packages/sandbox/README.md"
+    claim: "The sandbox README documents execution outside the host window realm, a single main.ts or main.js entry, explicit host bridges, no hard boundary against CPU or memory exhaustion, incomplete denial-of-service hardening, narrower templates, and TypeScript transpilation without full semantic type-checking."
+    accessedAt: "2026-12-28"
+    sourceType: "official-repository"
 verificationLevel: "documentation-reviewed"
 classificationRationaleMd: "ArrowJS provides UI primitives, rendering packages, sandboxing, and an agent skill that help a separate coding agent generate application interfaces; it enables agent-authored UI rather than operating as an autonomous agent."
 bestForMd: "Teams that want a small reactive DOM framework legible to coding agents, with an upgrade path from no-build browser use to SSR, hydration, and isolated execution of generated Arrow components."
-limitationsMd: "A sandbox source bundle must contain exactly one main.ts or main.js entry file. Host bridge modules deliberately expose selected host functions to sandboxed code, so integrators still need to keep that bridge narrow and trusted."
+limitationsMd: "A sandbox source bundle must contain exactly one main.ts or main.js entry file. Host bridge modules deliberately expose selected host functions to sandboxed code, so integrators still need to keep that bridge narrow and trusted. The sandbox is not yet a hard boundary against CPU or memory exhaustion; denial-of-service hardening needs more work. Its template support is narrower than the standard Arrow host runtime, and TypeScript inputs are transpiled rather than fully semantically type-checked."
 unknownsMd: "The first-party security model explains the isolation boundary, but this review did not find or validate an independent security audit or benchmark of generated-code containment."
 sortOrder: 30
 ---
@@ -62,5 +67,5 @@ ArrowJS is a tiny UI framework built for coding agents and agent-generated inter
 ## So agents can...
 
 - Generate inline interfaces that render directly into an app without inventing a full frontend stack
-- Run agent-produced UI logic inside sandboxes while keeping the host environment safer
+- Run agent-produced UI logic in QuickJS/WASM outside the host window realm, without a hard boundary against CPU or memory exhaustion
 - Ship lightweight interactive surfaces quickly, then scale up to SSR and hydration when needed
