@@ -29,18 +29,23 @@ evidenceSources:
   - title: "Agent Computer documentation — infrastructure and access surfaces"
     url: "https://www.agentcomputer.ai/docs"
     claim: "The official docs describe Firecracker-based cloud computers with persistent NVMe home directories, browser access, SSH, port publishing, a CLI, a TypeScript SDK, and a REST API."
-    accessedAt: "2026-09-03"
+    accessedAt: "2026-12-28"
     sourceType: "official-documentation"
   - title: "Agent Computer API reference — programmatic computer management"
     url: "https://www.agentcomputer.ai/docs/api"
     claim: "The REST API exposes computer creation and lifecycle actions, resizing, command execution, file operations, images, size presets, and authentication resources."
-    accessedAt: "2026-09-03"
+    accessedAt: "2026-12-28"
     sourceType: "official-documentation"
   - title: "Agent Computer pricing — resource-based billing"
     url: "https://www.agentcomputer.ai/pricing"
     claim: "Agent Computer publishes pay-as-you-go CPU, memory, hot-storage, and cold-storage rates plus a custom enterprise tier with private infrastructure options."
     accessedAt: "2026-09-03"
     sourceType: "official-pricing"
+  - title: "Agent Computer CLI — access and coding-agent credential setup"
+    url: "https://www.agentcomputer.ai/docs/cli"
+    claim: "The CLI documents SSH and browser access, plus claude-login and codex-login commands that install Claude Code and Codex credentials onto a computer."
+    accessedAt: "2026-12-28"
+    sourceType: "official-documentation"
 verificationLevel: "documentation-reviewed"
 classificationRationaleMd: "Agent Computer supplies persistent isolated compute, remote access, and programmatic lifecycle controls that an external agent can use; the infrastructure enables agent execution but is not itself the planning agent."
 bestForMd: "Agent and coding workflows that need a persistent remote Linux computer, SSH or API control, browser access, saved filesystem state, and public or access-gated preview ports."
@@ -49,11 +54,11 @@ unknownsMd: "Provisioning, disk, and network performance figures are first-party
 sortOrder: 30
 ---
 
-Agent Computer provides persistent cloud computers that AI agents can access over SSH. The current product markets sub-second Ubuntu sandboxes with shared credentials, persistent filesystems, and native support for running coding or computer-use agents inside each machine.
+Agent Computer provides persistent cloud computers with SSH and browser access, persistent filesystems, and support for coding and computer-use workflows. Its CLI includes commands for installing Claude Code and Codex credentials onto a computer.
 
 ## Features
 
-- Cloud Ubuntu machines that provision in roughly half a second
+- Cloud Linux computers with configurable memory and persistent storage
 - Persistent disks so installed packages, files, and state survive restarts
 - SSH-based access model for remote agent delegation and execution
 - Built-in support for running Claude, Codex, and other computer-use agents inside each sandbox
@@ -62,5 +67,5 @@ Agent Computer provides persistent cloud computers that AI agents can access ove
 ## So agents can...
 
 - Spin up isolated remote machines for code execution without touching the local host
-- Keep long-lived workspaces and credentials available across multi-step agent workflows
+- Keep long-lived workspaces available across multi-step agent workflows
 - Delegate coding or desktop tasks into a persistent sandbox through a simple SSH interface

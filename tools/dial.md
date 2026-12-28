@@ -26,7 +26,7 @@ interfaces:
   - "Python SDK"
 deploymentModes:
   - "hosted"
-  - "hybrid with a self-hosted voice backend"
+  - "hybrid with a self-hosted voice backend (per-account approval required)"
 evidenceSources:
   - title: "Dial introduction"
     url: "https://docs.getdial.ai/documentation/get-started/introduction"
@@ -40,8 +40,8 @@ evidenceSources:
     sourceType: "official-documentation"
   - title: "Dial self-hosted voice mode"
     url: "https://docs.getdial.ai/documentation/platform/self-hosted"
-    claim: "Dial can connect calls to a customer-hosted WebSocket voice backend while Dial continues to provide the managed telephony layer."
-    accessedAt: "2026-09-03"
+    claim: "Dial can connect calls to a customer-hosted WebSocket voice backend after per-account approval. Self-Hosted applies to all inbound and outbound account calls; managed tools and Context MCP do not apply, and the audio variant produces no transcripts, recordings, or call summaries."
+    accessedAt: "2026-12-28"
     sourceType: "official-documentation"
   - title: "Dial pricing"
     url: "https://getdial.ai/pricing"
@@ -55,7 +55,7 @@ evidenceSources:
     sourceType: "official-documentation"
 classificationRationaleMd: "Dial is built around an agent as the phone identity and first-class caller or message participant, with agent-oriented MCP, CLI, and SDK interfaces."
 bestForMd: "Agents that need a programmable phone number for two-way SMS, voice calls, inbound events, and phone-based verification workflows."
-limitationsMd: "Free accounts are limited to five minutes per call and two concurrent calls until the first top-up or subscription; write requests are not idempotent, so blind retries can create duplicate messages or calls."
+limitationsMd: "Free accounts are limited to five minutes per call and two concurrent calls until the first top-up or subscription; write requests are not idempotent, so blind retries can create duplicate messages or calls. Self-Hosted voice requires per-account approval and applies to all inbound and outbound calls on the account. Built-in managed tools and Context MCP connections do not apply in this mode; the audio variant does not produce transcripts, recordings, or call summaries."
 verificationLevel: "documentation-reviewed"
 ---
 

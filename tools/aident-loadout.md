@@ -62,7 +62,7 @@ verificationLevel: "documentation-reviewed"
 classificationRationaleMd: "Loadout does not provide the agent's reasoning loop; it gives existing agents a shared catalog of app actions and Skills, browser-based account connection, credential isolation in Vault, and an Audit trail, so it is agent-enabling."
 bestForMd: "People and teams who use several agents (for example Codex, Claude Code, Cursor and ChatGPT) and want them to reuse the same connected apps and Skills without separate integrations or API keys per agent."
 limitationsMd: "Loadout is a hosted service: actions run through Aident's endpoint and depend on the connected third-party apps and their availability. Usage of built-in services draws from an Aident balance."
-unknownsMd: "Current plan prices are shown in-product on the pricing page; the homepage FAQ describes starting on pay-as-you-go and upgrading to Pro or Team. Confirm current limits and pricing before relying on them."
+unknownsMd: "Public plans and current prices are listed on Aident’s pricing page. Usage charges and limits depend on the plan and connected services; confirm current terms before relying on them."
 ---
 
 Aident Loadout is a capability layer for AI agents. You connect your apps once, and any supported agent can use them through a remote MCP server, the Aident CLI, or the Aident agent skill. Agents search apps and actions by intent, read the live schema, and run the action; OAuth connections are authorized in the browser and API keys stay in Aident Vault. Audit records what ran, where it came from, whether it worked, and what it cost.
