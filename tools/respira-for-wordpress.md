@@ -4,7 +4,7 @@ name: "Respira for WordPress"
 description: "WordPress plugin and MCP server that lets AI agents read and edit live sites in their page builder's own format, staging page and post edits on draft copies by default."
 seoTitle: "Respira for WordPress: MCP Access to WordPress Page Builders"
 seoDescription: "Connect MCP clients to WordPress for builder-native edits. Check draft-first behavior, rollback, builder restrictions and commercial plugin requirements."
-agentSummary: "Site owners and agencies can use MCP clients to update WordPress content in its builder-native format while reviewing draft page and post edits. Builder support varies by operation, and Site Editor structural writes require a per-site switch. Snapshots support rollback; direct live editing is optional, and plan application is cooperative rather than an independently enforced human approval."
+agentSummary: "Site owners and agencies can use local or per-site remote MCP to edit WordPress in its builder-native format, with draft page and post copies by default. Editing depth varies; Site Editor structural writes are beta-gated and off by default, and Divi Theme Builder global layouts write live. WebMCP is experimental with conflicting setup guidance. Snapshots support rollback; plan application is not independently enforced human approval."
 reviewedBy: "foo-bender"
 reviewedAt: "2026-10-13"
 category: "agent-ui-frontends"
@@ -26,7 +26,7 @@ pricingUrl: "https://www.respira.press/pricing"
 interfaces:
   - "MCP server (npm, local stdio)"
   - "Remote MCP endpoint on each site with OAuth sign-in"
-  - "WebMCP"
+  - "WebMCP (experimental; Chrome flag required per MCP page)"
   - "WordPress Abilities"
   - "REST API"
   - "CLI"
@@ -37,21 +37,21 @@ deploymentModes:
   - "commercial WordPress plugin; MIT-licensed local MCP bridge (npm) and CLI"
 verificationLevel: "documentation-reviewed"
 classificationRationaleMd: "Respira for WordPress materially extends what an agent can do on a WordPress site: it gives MCP clients builder-native read and write tools, stages page and post edits on draft duplicates by default, snapshots those writes, and adds plan mode, per-tool switches and an opt-in owner-approval gate. Its core entities are WordPress sites, pages and builder elements rather than agents, so it enables agent work instead of acting as an agent."
-inclusionRationaleMd: "The qualifying capability sits in the commercial WordPress plugin, not in the MCP wrapper: the plugin reads and writes each page builder's own data format, and its duplicate-first default for page and post edits, snapshots, plan mode and tool switches apply on every connection path. These are safeguards the owner configures, not an independent human gate on every write: direct editing can be turned on, and plan steps run when the client applies the plan."
+inclusionRationaleMd: "The qualifying capability sits in the commercial WordPress plugin, not in the MCP wrapper: the plugin reads and writes supported page builders' own data formats, with a duplicate-first default for page and post edits, snapshots, plan mode and tool switches. These are safeguards the owner configures, not an independent human gate on every write: direct editing can be turned on, Divi Theme Builder global layouts are written live, Site Editor structural writes are separately beta-gated, and plan steps run when the client applies the plan."
 bestForMd: "Site owners, freelancers and agencies who want Claude, ChatGPT, Cursor, Codex or another MCP client to edit existing WordPress sites built with page builders, with page and post edits staged on draft copies for a person to publish."
 notBestForMd: "Teams that need a fully open-source WordPress agent stack with no commercial dependency. The repository README states that the plugin is commercially licensed and that the MIT-licensed MCP server is a client for it."
-limitationsMd: "The duplicate-first workflow covers page and post edits by default; with direct editing turned on, or a forced live edit, an edit lands on the live item, and plugin, user and settings actions are not staged copies. Plan mode needs plugin 9.1.0 and MCP server 8.4.0 or later; applying a plan is the client's call, and it counts as the approval for steps that ask for one, so a person must be the one who asks for it. The wp-admin owner approval, which holds plugin installs and deletions, user deletion and option deletion until an administrator approves, needs plugin 9.1.10 or later and is off until the owner switches it on. Editing depth varies by builder: the builder matrix lists most builders, including Elementor, Divi, Bricks and Gutenberg, with module-level read and write, Thrive Architect with text edits only, and SeedProd as audit only, and its count of 17 builders counts Divi 4 and Divi 5, and Oxygen Classic and Oxygen 6, separately. Site Editor templates, template parts, patterns and navigation can be read on every site, but structural writes to them are off by default and the owner switches them on per site. Ongoing use requires a paid Respira licence. The seven-day trial without a card applies to the one-site Maker plan; Builder and Studio bill immediately. Maker, Builder and Studio carry a 14-day refund; Enterprise refunds are set in its contract, and the Founder and Founder Studio+ lifetime licences are final sale. The plugin must be installed on each WordPress site and connected to a respira.press account. Browser OAuth sign-in needs a site reachable over HTTPS. WebMCP needs Chrome 146 or later. The local MCP server and the CLI need Node.js. WooCommerce tools are a paid add-on below the Studio plan."
-unknownsMd: "First-party pages give different tool and ability totals (the documentation pages and the MCP page do not match), so this listing states no count. No independent hands-on test was performed for this submission."
+limitationsMd: "The duplicate-first workflow covers page and post edits by default; editing an original live requires Direct Editing enabled plus force=true and confirm_live_edit=true. Divi Theme Builder global layouts are an exception: they are snapshotted but written live after confirm_live_edit=true, which is a confirmation, not independent human approval. Plugin, user and settings actions are not staged copies. Plan mode needs plugin 9.1.0 and MCP server 8.4.0 or later; applying a plan is the client's call, and it counts as the approval for steps that ask for one, so a person must be the one who asks for it. The wp-admin owner approval, which holds plugin installs and deletions, user deletion and option deletion until an administrator approves, needs plugin 9.1.10 or later and is off until the owner switches it on. The current builder matrix counts 19 builder families, with Divi 4 and Divi 5 counted once and Oxygen Classic and Oxygen 6 counted once, plus the native Site Editor separately. Most builders, including Elementor, Divi, Bricks and Gutenberg, have module-level read and write; Thrive Architect has text edits only and SeedProd is audit only. Site Editor templates, template parts, patterns, navigation and global styles are readable, but structural writes are beta-gated per site and off by default, not staged page duplicates. Ongoing use requires a paid Respira licence. The seven-day trial without a card applies to the one-site Maker plan; Builder and Studio bill immediately. Maker, Builder and Studio carry a 14-day refund, and the Founder and Founder Studio+ lifetime licences are final sale. Confirm Enterprise-specific terms with the vendor. The plugin must be installed on each WordPress site and connected to a respira.press account. Browser OAuth sign-in needs a site reachable over HTTPS. WebMCP is experimental and requires a Chrome flag according to the MCP page; the Browser AI guide lists Chrome 146 or later but presents ordinary setup without that warning. Prefer the documented local or per-site remote MCP paths for ordinary connectivity. The local MCP server and the CLI need Node.js. WooCommerce tools are a paid add-on below the Studio plan."
+unknownsMd: "WebMCP availability remains contradictory: the MCP page calls it an experiment, not a current customer connection path, and requires a Chrome flag, while the Browser AI guide describes routine built-in setup with Chrome 146 or later. Enterprise-specific refund terms are not established by the public pricing page. First-party pages give different tool and ability totals (the documentation pages and the MCP page do not match), so this listing states no count. This is documentation review, not independent runtime or security verification."
 evidenceSources:
   - title: "Respira WordPress MCP server page"
     url: "https://www.respira.press/mcp"
-    claim: "Describes an MCP server that lets Claude, ChatGPT, Cursor or Codex read and edit a live WordPress site in 17 page builders (a count that lists Divi 4 and 5, and Oxygen Classic and 6, separately) and the Site Editor, writing in each builder's own format; the page does not break this down by operation, so the depth per builder and the Site Editor write switch are taken from the builder matrix below; three connection paths (browser sign-in by URL, URL plus API key, local npx bridge); duplicate-first page and post writes and 90 days of undo; plan mode; tool switches and Observe, Content and Everything profiles that hold on the npm server, the REST API and the site's own MCP endpoint; owner-gated search and invocation of other plugins' abilities; site AI Skills in session context; WebMCP and WordPress Abilities; and names Mihai Dragomirescu as founder."
-    accessedAt: "2026-10-03"
+    claim: "Describes builder-native WordPress MCP editing across 19 builders plus the native Site Editor, local and remote MCP connection paths, draft-first edits and 90 days of undo, plan mode, tool switches, profiles, owner-gated abilities and site AI Skills. The detailed builder matrix and duplicate workflow govern editing depth and live-write exceptions. Calls WebMCP an experiment, not a way customers connect today, requiring a Chrome WebMCP flag, and recommends the other MCP paths; this conflicts with the Browser AI setup guide. Names Mihai Dragomirescu as founder."
+    accessedAt: "2026-12-28"
     sourceType: "official-product-page"
   - title: "Page Builder Support (builder matrix)"
     url: "https://www.respira.press/docs/builders/overview"
-    claim: "Lists editing depth per builder: module-level read and write for most builders, Thrive Architect as text edits, SeedProd as audit only. Counts 17 builders with Divi 4 and 5, and Oxygen Classic and 6, as separate entries. Site Editor templates, template parts, patterns and navigation are readable everywhere; structural writes to them are off by default and switched on per site by the owner."
-    accessedAt: "2026-10-12"
+    claim: "As of plugin 9.2.6, counts 19 builder families plus the native Site Editor separately; Divi 4 and 5 count once, and Oxygen Classic and 6 count once. Lists module-level read and write for most builders, Thrive Architect as text edits and SeedProd as audit only. Site Editor templates, template parts, patterns, navigation and global styles have read access; structural writes are off by default and switched on per site by the owner. The duplicate workflow separately identifies those writes as beta-gated."
+    accessedAt: "2026-12-28"
     sourceType: "official-documentation"
   - title: "Connect Claude Desktop (OAuth)"
     url: "https://www.respira.press/docs/connect-claude-desktop-oauth"
@@ -60,8 +60,8 @@ evidenceSources:
     sourceType: "official-documentation"
   - title: "Browser AI Setup"
     url: "https://www.respira.press/docs/browser-ai"
-    claim: "States that WebMCP is built into the plugin with no separate bridge, requires Chrome 146 or later, and uses the same duplicate-before-edit workflow as the desktop MCP server."
-    accessedAt: "2026-10-03"
+    claim: "Presents built-in Browser AI/WebMCP setup without a separate bridge, lists Chrome 146 or later and a supporting browser AI client, and describes the same duplicate-before-edit workflow as desktop MCP. Its routine setup language conflicts with the MCP page's explicit experimental, Chrome-flag-dependent warning; this guide alone does not establish ordinary customer availability."
+    accessedAt: "2026-12-28"
     sourceType: "official-documentation"
   - title: "Introduction to Respira for WordPress"
     url: "https://www.respira.press/docs/introduction"
@@ -70,8 +70,8 @@ evidenceSources:
     sourceType: "official-documentation"
   - title: "Duplicate-Before-Edit Workflow"
     url: "https://www.respira.press/docs/duplicate-before-edit-workflow"
-    claim: "Explains the default workflow for page and post edits: the edit is written to a linked duplicate post, the agent receives the duplicate's ID and preview URL, and the original stays unchanged until a person approves in WordPress, with snapshots underneath. It does not apply when the owner has turned on direct editing."
-    accessedAt: "2026-10-03"
+    claim: "Documents draft-first page, post and custom-post-type edits with human approval in WordPress and snapshots underneath. Editing an original live requires Direct Editing enabled plus force=true and confirm_live_edit=true. Site-level structural writes are beta-gated per site and off by default, using structural proposals rather than page duplicates. Divi Theme Builder global layouts are snapshotted but written live after confirm_live_edit=true; the page explicitly distinguishes that confirmation from approval."
+    accessedAt: "2026-12-28"
     sourceType: "official-documentation"
   - title: "Plan mode for MCP clients"
     url: "https://www.respira.press/docs/guides/plan-mode-for-mcp-clients"
@@ -105,13 +105,13 @@ evidenceSources:
     sourceType: "official-product-page"
   - title: "Respira pricing"
     url: "https://www.respira.press/pricing"
-    claim: "Lists paid Maker (EUR 9 a month or EUR 71 a year for one site), Builder, Studio, Enterprise and lifetime plans; the seven-day free trial without a card is Maker only, and Builder and Studio bill immediately. Its plan matrix gives Maker, Builder and Studio a 14-day refund, sets Enterprise refunds in the contract, and makes the Founder and Founder Studio+ lifetime licences final sale. No ongoing free plan is listed."
-    accessedAt: "2026-10-03"
+    claim: "Lists paid Maker (EUR 9 a month or EUR 71 a year for one site), Builder, Studio and Founder lifetime options, with Enterprise needs discussed separately. The seven-day no-card trial is Maker only; Builder and Studio bill immediately. The matrix gives Maker, Builder and Studio a 14-day refund; the FAQ says paid plans and add-ons have 14-day refunds, with Founder lifetime licences final sale, and Founder Studio+ is also explicitly final sale. No Enterprise-specific contract-refund rule is documented. No ongoing free plan is listed."
+    accessedAt: "2026-12-28"
     sourceType: "official-pricing"
-  - title: "Respira WordPress MCP server repository (README)"
+  - title: "Respira WordPress MCP server repository (README and public inventory)"
     url: "https://github.com/respira-press/respira-wordpress-mcp"
-    claim: "Documentation only: the repository holds a README and the licence, not the plugin or the server source. The README states that the MIT-licensed npm server is a client for the commercially licensed Respira plugin and needs a licensed API key."
-    accessedAt: "2026-10-03"
+    claim: "Public listing/configuration repository containing a README, licence, client manifests, rules, assets, Dockerfile and security documentation, not just README and licence files. The README says server source ships through @respira/wordpress-mcp-server on npm, that the wrapper is MIT licensed, and that it is a client requiring the commercially licensed WordPress plugin and a licence-bound API key; this is not the full plugin implementation."
+    accessedAt: "2026-12-28"
     sourceType: "official-repository"
   - title: "Respira WordPress MCP server licence"
     url: "https://github.com/respira-press/respira-wordpress-mcp/blob/main/LICENSE"
@@ -120,12 +120,12 @@ evidenceSources:
     sourceType: "official-license"
 ---
 
-Respira for WordPress is a WordPress plugin with an MCP server that lets AI agents read and edit a live WordPress site in the native format of its page builder, such as Gutenberg, Elementor, Divi or Bricks. How deep the editing goes depends on the builder: most get module-level read and write, Thrive Architect gets text edits, SeedProd is audit only, and structural writes to the block Site Editor are off until the owner turns them on for the site. Agents connect through a local npm MCP server, through the site's own remote MCP endpoint with a browser OAuth sign-in, through WebMCP in Chrome, or through the Respira CLI. Respira is built by Mihai Dragomirescu.
+Respira for WordPress is a WordPress plugin with an MCP server that lets AI agents read and edit a live WordPress site in the native format of its page builder, such as Gutenberg, Elementor, Divi or Bricks. The current matrix covers 19 builder families plus the native Site Editor separately. Most builders get module-level read and write, Thrive Architect gets text edits and SeedProd is audit only. Site Editor structural writes are beta-gated per site and off by default, while Divi Theme Builder global layouts are a live-write exception to draft-first editing. Agents can use the local npm MCP server, the site's remote MCP endpoint with browser OAuth sign-in, or the Respira CLI. WebMCP remains experimental and Chrome-flag-dependent according to the MCP page, despite the Browser AI guide presenting ordinary Chrome 146+ setup; prefer local or per-site remote MCP for ordinary connectivity. Respira is built by Mihai Dragomirescu.
 
 ## So agents can...
 
 - On builders with module-level write support, find an element on a page and update, move or remove it, or build a full page, in the builder's own format so the page still opens in its editor.
-- Stage edits to a published page or post on a draft duplicate by default, return its preview link, and leave publishing to a person in WordPress.
+- Stage edits to a published page or post on a draft duplicate by default, return its preview link, and leave publishing to a person in WordPress. Direct editing and Divi Theme Builder global-layout writes are live-write exceptions; beta-gated Site Editor structures are not page duplicates.
 - Propose every write as a plan step (plugin 9.1.0 and MCP server 8.4.0 or later) and apply the plan with one call when the person asks for it.
 - Roll a change back from the snapshot taken before the write, for up to 90 days.
 - Search abilities that other plugins register on the site and invoke the ones the site owner allows.
