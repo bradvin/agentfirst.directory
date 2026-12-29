@@ -1,7 +1,7 @@
 ---
 slug: "orthogonal"
 name: "Orthogonal"
-description: "Trusted skills and APIs marketplace for agent discovery and execution"
+description: "API discovery and pay-per-call execution for AI agents"
 category: "api-access-orchestration-layers"
 tags:
   - "api-gateway"
@@ -24,24 +24,24 @@ deploymentModes:
   - "hosted"
 evidenceSources:
   - title: "Orthogonal documentation — unified agent API gateway"
-    url: "https://docs.orthogonal.com/"
-    claim: "Orthogonal documents a hosted gateway through which agents can discover and call third-party APIs using one account, API key, and credit balance, with SDK, REST, MCP, CLI, and skill-based access."
-    accessedAt: "2026-09-03"
+    url: "https://www.orthogonal.com/docs"
+    claim: "Orthogonal documents a hosted gateway for discovering and calling third-party APIs through one connection, with an account-key and credit-balance mode and MCP, CLI, and API access."
+    accessedAt: "2026-12-28"
     sourceType: "official-documentation"
-  - title: "Orthogonal pricing — free and enterprise plans"
+  - title: "Orthogonal pricing — metered calls and free endpoints"
     url: "https://www.orthogonal.com/pricing"
-    claim: "The official pricing page lists a no-monthly-fee Free plan with per-request charges and an Enterprise plan with custom terms."
-    accessedAt: "2026-09-03"
+    claim: "The pricing URL redirects to documentation describing fixed, request-based, response-based and free endpoint pricing, with prepaid account or organization credits and wallet payment options rather than subscription plans."
+    accessedAt: "2026-12-28"
     sourceType: "official-pricing"
-  - title: "Orthogonal pricing documentation — per-call credits and x402 access"
-    url: "https://docs.orthogonal.com/concepts/pricing"
-    claim: "The pricing documentation describes fixed per-call endpoint charges, a $5 new-account credit offer, and contact-gated x402 access."
-    accessedAt: "2026-09-03"
+  - title: "Orthogonal pricing documentation — account credits and wallet modes"
+    url: "https://www.orthogonal.com/docs/concepts/pricing"
+    claim: "The pricing documentation describes prepaid credits, a one-time $5 agent-signup starter offer with email and phone checks and a one-per-phone limit, and no-account wallet payment paths. A free endpoint costs nothing; wallet payments for response-based endpoints pay the request's price without adjustment to the returned usage."
+    accessedAt: "2026-12-28"
     sourceType: "official-pricing"
-  - title: "Orthogonal homepage — API coverage and introductory-credit offer"
+  - title: "Orthogonal homepage — multi-provider API catalogue"
     url: "https://www.orthogonal.com/"
-    claim: "The homepage markets one integration for more than 800 endpoints and 50 providers, and its FAQ separately describes $1 after phone verification plus $10 for booking a call."
-    accessedAt: "2026-09-03"
+    claim: "The homepage presents a multi-provider data and API catalogue, an account mode using one key and credits, pay-per-call access, and MCP, API and terminal connections."
+    accessedAt: "2026-12-28"
     sourceType: "official-product-page"
   - title: "Orthogonal skills repository — supported agent clients"
     url: "https://github.com/orthogonal-sh/skills"
@@ -50,26 +50,41 @@ evidenceSources:
     sourceType: "official-repository"
   - title: "Orthogonal terms — operator and third-party API model"
     url: "https://www.orthogonal.com/terms"
-    claim: "The terms identify Orth Inc. as the service operator and explain that Orthogonal provides access to third-party APIs whose availability, provider terms, and fees remain relevant to use."
-    accessedAt: "2026-09-03"
+    claim: "The terms identify Orth Inc. as the operator, require an account and positive credit balance, assign credential security to users, and retain upstream availability, applicable provider terms and warranty limitations. Those general account requirements remain in tension with the documented no-account wallet mode."
+    accessedAt: "2026-12-28"
     sourceType: "official-legal"
+  - title: "Orthogonal payments — documented no-account wallet rails"
+    url: "https://www.orthogonal.com/docs/payments"
+    claim: "Payment documentation describes prepaid credits as the default and no-account stablecoin payment paths over x402, MPP and Nanopayments for payable APIs, without stating a contact gate. This is documentary support, not a live payment or refund test."
+    accessedAt: "2026-12-28"
+    sourceType: "official-documentation"
+  - title: "Orthogonal agent reference — interfaces, eligibility and verification scope"
+    url: "https://www.orthogonal.com/skill.md"
+    claim: "The agent reference documents CLI, MCP, TypeScript SDK and REST access, describes only some APIs as coming from verified publishers, and limits the one-time $5 starter credit to eligible accounts after email and phone verification; ineligible accounts can receive a key without the credit."
+    accessedAt: "2026-12-28"
+    sourceType: "official-documentation"
+  - title: "Orthogonal search documentation — vendor verification designation"
+    url: "https://www.orthogonal.com/docs/api-reference/search"
+    claim: "Search documentation describes natural-language API discovery and defines its verified field as whether an API is verified by Orthogonal, not an independent security or reliability guarantee."
+    accessedAt: "2026-12-28"
+    sourceType: "official-documentation"
 verificationLevel: "documentation-reviewed"
 classificationRationaleMd: "Orthogonal does not supply the agent's planning loop; it gives existing agents a unified discovery, authentication, payment, and execution layer for external APIs, so it is agent-enabling."
-bestForMd: "Agents and agent developers that need to discover and call many third-party data or action APIs through one hosted integration and shared pay-per-call balance."
-limitationsMd: "Calls consume credits and depend on upstream providers, their data, availability, and terms. Users remain responsible for API-key security, and endpoint coverage or pricing can change as providers change."
-unknownsMd: "First-party pages currently disagree on introductory credits: the pricing page says $10, the pricing documentation says $5, and the homepage FAQ describes $1 after phone verification with another $10 for booking a call. x402 access is also described as contact-gated in pricing documentation while being promoted elsewhere, so current onboarding offers and rollout status should be confirmed in-product."
+bestForMd: "Agents and agent developers that need to discover and call third-party data or action APIs through one hosted integration, using prepaid account credits or documented wallet payment options."
+limitationsMd: "Free endpoints cost nothing; paid calls use prepaid account or organization credits or supported wallet payment rails. For response-based endpoints, wallet payments use the request's price without adjustment to returned usage. Availability, results and applicable terms depend on upstream providers. Users remain responsible for credential security; endpoint coverage and pricing can change. Orthogonal's verification designation is not an independent security or reliability guarantee."
+unknownsMd: "Actual starter-credit eligibility and onboarding offers were not checked in-product. Current documentation describes a conditional one-time $5 credit, not recurring free credits. Terms require an account and positive credit balance while pricing and payment docs describe free endpoints and no-account wallet access, including x402; the applicable mode-specific terms remain unresolved. Live payment, refund and client execution behavior was not tested."
 logoUrl: "https://www.google.com/s2/favicons?sz=64&domain_url=https://www.orthogonal.com"
 sortOrder: 10
 ---
 
-Orthogonal positions itself as a trusted skills and APIs layer for agents. The current product focuses on giving agents one place to discover partner APIs and skills, then call them through a consistent SDK and payment-aware integration surface.
+Orthogonal gives agents a catalogue of third-party APIs and skills, with discovery and execution through a shared hosted integration and payment surface. Its documentation distinguishes free endpoints, paid calls using account or organization credits, and supported wallet payment paths.
 
 ## Features
 
-- Central directory of trusted skills and API providers for agents
+- Agent-focused catalogue of APIs and skills; some publishers carry Orthogonal's verification designation
 - SDK-based execution model for running partner APIs through a unified interface
 - Broad partner network across data, search, scraping, enrichment, and workflow services
-- Pay-as-you-go and x402-oriented flows highlighted in partner integrations
+- Free endpoints alongside fixed, request-based and response-based paid pricing; prepaid-credit and documented no-account wallet paths, including x402, for payable APIs
 - Agent-friendly onboarding that works with tools like OpenClaw, Claude Code, Codex, and Cursor
 
 ## So agents can...

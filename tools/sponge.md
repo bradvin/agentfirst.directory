@@ -51,6 +51,11 @@ evidenceSources:
     claim: "The terms state that the service may be offered in beta and changed or discontinued, and identify a third-party payment-tokenization dependency."
     accessedAt: "2026-09-03"
     sourceType: "official-legal"
+  - title: "Sponge payments and cards SDK — hosted wallet funding links"
+    url: "https://docs.paysponge.com/wallet/sdk-payments-cards.md"
+    claim: "The payments and cards SDK documents creating a hosted fiat-to-crypto onramp link for the current agent wallet."
+    accessedAt: "2026-12-28"
+    sourceType: "official-documentation"
 verificationLevel: "documentation-reviewed"
 reviewedBy: "foo-bender"
 reviewedAt: "2026-09-25"
@@ -68,7 +73,7 @@ Sponge is financial infrastructure for agents and businesses transacting with th
 
 - Agent wallet accounts for holding and moving funds across supported chains
 - Business gateway for onboarding agents and accepting payments without a human checkout flow
-- REST API for balances, transfers, swaps, bridges, funding requests, and transaction history
+- REST API for balances, transfers, swaps, bridges, hosted funding links, and transaction history
 - x402 payment creation for paid API access and machine-native payment flows
 - Spending controls, allowlists, and owner approval flows for safer delegated spending
 

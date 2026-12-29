@@ -9,7 +9,7 @@ tags:
   - "automation"
 websiteUrl: "https://browser-use.com"
 githubUrl: "https://github.com/browser-use/browser-use"
-pricing: "freemium"
+pricing: "paid"
 classification: "agent-native"
 entityType: "software-application"
 developerName: "Browser Use"
@@ -37,15 +37,25 @@ evidenceSources:
     claim: "The maintained repository documents the Python agent and CLI, optional cloud service, supported local use, and resource-management reasons for using managed infrastructure at scale."
     accessedAt: "2026-09-03"
     sourceType: "official-repository"
-  - title: "Browser Use pricing — cloud rates, concurrency, and deployment tiers"
+  - title: "Browser Use pricing — usage-based cloud and enterprise terms"
     url: "https://browser-use.com/pricing"
-    claim: "The cloud pricing page publishes pay-as-you-go and subscription tiers, browser and proxy rates, concurrency limits, four-hour session timeouts, and custom on-premises deployment."
-    accessedAt: "2026-09-03"
+    claim: "Managed cloud is pay-as-you-go with no subscription: credits start at $5, browser time costs $0.06 per hour billed by the minute, and home-IP proxy traffic costs $5/GB. The $1 signup credit for supported social sign-ins is one-time, not a recurring free allowance. Concurrency scales with total paid; enterprise offers custom terms and on-premises deployment."
+    accessedAt: "2026-12-28"
     sourceType: "official-pricing"
-  - title: "Browser Use profiles guide — persistence requirement"
-    url: "https://docs.browser-use.com/cloud/guides/authentication"
-    claim: "Cloud profiles persist cookies and browser storage, but changes are saved only when the session is explicitly stopped rather than left open or allowed to time out."
-    accessedAt: "2026-09-03"
+  - title: "Browser Use profiles guide — regional persistence behavior"
+    url: "https://docs.browser-use.com/cloud/browser/sticky-identity"
+    claim: "For V4 cloud profiles in the US, cookie and localStorage changes reach the profile and other running browsers within about a second. In the EU, profiles save when the browser stops, up to about 30 seconds later. IndexedDB and sessionStorage are not saved."
+    accessedAt: "2026-12-28"
+    sourceType: "official-documentation"
+  - title: "Browser Use browser settings — configurable standalone lifetime"
+    url: "https://docs.browser-use.com/cloud/browser/settings"
+    claim: "V4 standalone cloud browsers accept a timeout of 1–240 minutes, defaulting to 60. Agent runs do not accept that timeout field; their post-run browser retention uses keepAlive instead."
+    accessedAt: "2026-12-28"
+    sourceType: "official-documentation"
+  - title: "Browser Use agent sessions — conversation continuity and browser retention"
+    url: "https://docs.browser-use.com/cloud/agent/sessions"
+    claim: "V4 agent browsers stop roughly two minutes after the last run by default. keepAlive accepts 120–14400 seconds, but free-plan and zero data retention projects always use 120 seconds, and agent browsers have a four-hour hard limit. A later follow-up can keep the conversation and files while receiving a fresh browser with the same settings and profile, not the old tabs."
+    accessedAt: "2026-12-28"
     sourceType: "official-documentation"
   - title: "Browser Use license — MIT"
     url: "https://github.com/browser-use/browser-use/blob/main/LICENSE"
@@ -55,7 +65,7 @@ evidenceSources:
 verificationLevel: "documentation-reviewed"
 classificationRationaleMd: "Browser Use supplies the model-driven browser agent loop itself, accepting goals and selecting browser actions through an LLM rather than only exposing a neutral browser-control primitive."
 bestForMd: "Developers building agents that must navigate dynamic sites, complete multi-page workflows, reuse authenticated state, or scale browser sessions through either an open-source local runtime or managed cloud."
-limitationsMd: "Local production use must account for Chrome memory and concurrency. Cloud sessions have a four-hour timeout, and profile changes persist only when the session is explicitly stopped. CAPTCHA handling and stronger fingerprinting are positioned as cloud capabilities rather than guarantees of the local library."
+limitationsMd: "Local production use must account for Chrome memory and concurrency. V4 standalone cloud browser lifetime is configurable from 1–240 minutes (default 60). V4 agent browsers stop roughly two minutes after the last run by default; keepAlive can extend this within a four-hour hard limit, but free-plan and zero data retention projects always use 120 seconds. Conversation and files can continue with a fresh browser, not the old tabs. US profile cookie/localStorage updates sync while browsers run; EU profiles save on browser stop, up to about 30 seconds later. CAPTCHA handling and stronger fingerprinting are positioned as cloud capabilities rather than guarantees of the local library."
 unknownsMd: "First-party speed, accuracy, stealth, proxy-coverage, and CAPTCHA claims were not independently benchmarked or hands-on tested for this record; success remains site- and model-dependent."
 logoUrl: "https://www.google.com/s2/favicons?sz=64&domain_url=https://browser-use.com"
 ogImageUrl: "https://browser-use.com/og/browser-use-og.png"
@@ -63,6 +73,8 @@ sortOrder: 20
 ---
 
 Browser Use combines an open-source browser agent library with managed cloud infrastructure. Its current cloud offering emphasizes stealth browsers, persistent sessions and profiles, residential proxies, CAPTCHA solving, and both natural-language tasks and raw browser sessions.
+
+The MIT-licensed open-source library is free; managed cloud usage is paid, with pay-as-you-go credits rather than a subscription. The $1 signup credit for supported social sign-ins is one-time, not a recurring free cloud allowance.
 
 ## Features
 
