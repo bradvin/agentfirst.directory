@@ -20,8 +20,9 @@ pricingUrl: "https://www.farmdash.one/pricing"
 interfaces:
   - "REST API"
   - "MCP (local stdio)"
+  - "MCP (hosted Streamable HTTP)"
 deploymentModes:
-  - "hosted API with local stdio MCP adapter"
+  - "hosted API, hosted Streamable HTTP MCP, and local stdio MCP adapter"
 evidenceSources:
   - title: "FarmDash Agent Hub"
     url: "https://www.farmdash.one/agents"
@@ -35,8 +36,8 @@ evidenceSources:
     sourceType: "official-documentation"
   - title: "FarmDash canonical MCP capability manifest"
     url: "https://www.farmdash.one/.well-known/mcp.json"
-    claim: "MCP v5.0.0 describes 94 capability-labeled runtime tools for intelligence, simulation and controlled agent workflows."
-    accessedAt: "2026-10-28"
+    claim: "MCP v5.0.0 describes 98 capability-labeled runtime tools for intelligence, simulation and controlled agent workflows."
+    accessedAt: "2026-12-31"
     sourceType: "official-documentation"
   - title: "FarmDash public stdio MCP source"
     url: "https://github.com/Parmasanandgarlic/farmdash-openclaw-skills/tree/main/mcp-server"
@@ -51,13 +52,13 @@ evidenceSources:
 classificationRationaleMd: "FarmDash materially enables agent-first DeFi research and controlled execution by providing capability discovery, simulation and scoped authority workflows, rather than only exposing a conventional dashboard through an API."
 inclusionRationaleMd: "Agent builders can reason about protocol and wallet risk, simulate proposed actions and keep transaction authority separate from API or payment access."
 bestForMd: "Builders of DeFi agents that need structured intelligence and explicit execution-authority boundaries."
-notBestForMd: "Teams seeking a custodial key service, an unrestricted autonomous trader, an A2A message transport or a hosted remote MCP endpoint."
-limitationsMd: "MCP installation currently uses public source and local stdio; npm publication is unverified. USER_SIGNED is the default, and bounded autonomy requires explicit policy authorization and current readiness. ERC-4337 server submission, generic intent execution and MEE remain preparation-only; ACP is deployment-prerequisite dependent. The primary OpenAPI currently references undeclared ApiKeyAuth on billing-history, so strict contract consumers must track that upstream defect."
+notBestForMd: "Teams seeking a custodial key service, an unrestricted autonomous trader, or an A2A message transport."
+limitationsMd: "Local MCP installation uses public source and stdio; npm publication is unverified. A hosted Streamable HTTP endpoint is available at https://www.farmdash.one/api/mcp. USER_SIGNED is the default, and bounded autonomy requires explicit policy authorization and current readiness. ERC-4337 server submission, generic intent execution and MEE remain preparation-only; ACP is deployment-prerequisite dependent."
 unknownsMd: "No independent performance benchmark or live paid execution was tested for this directory submission. Runtime readiness and route pricing must be read from current first-party status and fee contracts."
 isIndexable: true
 ---
 
-FarmDash Agent OS provides zero-custody DeFi intelligence and execution controls for AI agents. Its hosted API can be used directly or through the public local stdio MCP adapter. FarmDash does not receive customer raw private keys.
+FarmDash Agent OS provides zero-custody DeFi intelligence and execution controls for AI agents. Its hosted API can be used directly, through the hosted Streamable HTTP MCP endpoint, or through the public local stdio MCP adapter. FarmDash does not receive customer raw private keys.
 
 ## So agents can...
 
